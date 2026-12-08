@@ -269,7 +269,7 @@ def build_app() -> gr.Blocks:
             analyze_button = gr.Button("Analyze Experiment", variant="primary")
             save_button = gr.Button("Save Case")
             view_button = gr.Button("View Saved Cases")
-         report = gr.Markdown()
+        report = gr.Markdown()
         save_status = gr.Markdown()
         saved_cases = gr.Markdown()
         analyze_button.click(
