@@ -1,1 +1,0 @@
-Place the existing Adaption JSONL export here if you want reference retrieval. Do not upload API keys or private credentials. Expected fields are `prompt`/`completion` or `enhanced_prompt`/`enhanced_completion`. No Adaption data has been fabricated in this folder.
