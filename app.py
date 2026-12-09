@@ -15,6 +15,7 @@ CASE_FILE = DATA_DIR / "saved_cases.json"
 REFERENCE_FILES = [
     DATA_DIR / "labtwin_adaption_training.jsonl",
     DATA_DIR / "adaption_labtwin_dataset.jsonl",
+    DATA_DIR / "bjt_ce_amplifier_lab_qa.json",
 ]
 
 
