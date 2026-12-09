@@ -59,29 +59,57 @@ def diagnose_evidence(evidence: dict[str, str]) -> tuple[list[str], str]:
     return hypotheses, next_question
 
 
+
 def load_reference_records() -> list[dict[str, str]]:
     records: list[dict[str, str]] = []
+
     for path in REFERENCE_FILES:
         if not path.exists():
             continue
+
         try:
             with path.open("r", encoding="utf-8") as handle:
-                for line in handle:
-                    if not line.strip():
-                        continue
-                    try:
-                        item = json.loads(line)
-                    except json.JSONDecodeError:
-                        continue
-                    prompt = item.get("enhanced_prompt") or item.get("prompt") or ""
-                    completion = item.get("enhanced_completion") or item.get("completion") or ""
-                    if prompt and completion:
-                        records.append({"prompt": str(prompt), "completion": str(completion)})
-        except OSError:
+                if path.suffix.lower() == ".json":
+                    data = json.load(handle)
+                    items = data if isinstance(data, list) else [data]
+                else:
+                    items = []
+                    for line in handle:
+                        if line.strip():
+                            try:
+                                items.append(json.loads(line))
+                            except json.JSONDecodeError:
+                                continue
+
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+
+                prompt = (
+                    item.get("enhanced_prompt")
+                    or item.get("prompt")
+                    or ""
+                )
+                completion = (
+                    item.get("enhanced_completion")
+                    or item.get("completion")
+                    or ""
+                )
+
+                if prompt and completion:
+                    records.append({
+                        "prompt": str(prompt),
+                        "completion": str(completion)
+                    })
+
+        except (OSError, json.JSONDecodeError):
             continue
+
         if records:
             break
+
     return records
+    
 
 
 def retrieve_reference_cases(query: str, top_k: int = 3) -> list[dict[str, Any]]:
